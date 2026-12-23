@@ -1,6 +1,8 @@
 /* Chatbot tra loi tu dong - So ban hang noi. Chay hoan toan trong trinh duyet, khong gui du lieu di dau. */
 (function () {
   var EMAIL = "datecaress@gmail.com";
+  var WORKER_URL = ""; // dan dia chi Cloudflare Worker sau khi trien khai; de trong = chi dung bo cau tra loi san
+  var hist = [];
   var FAQ = [
     { q: "App này là gì?", k: "app la gi gioi thieu so ban hang noi lam duoc gi dung de lam gi", a: "Sổ bán hàng nói giúp hộ kinh doanh ghi sổ mua bán bằng giọng nói. Bấm BÁN hoặc MUA, nói một câu như “bán hai ký gạo, bảy mươi nghìn”, app tự tách tên hàng, số lượng, tiền và ghi vào sổ. Có tổng ngày, tháng, tiền lãi, xuất Excel và PDF." },
     { q: "Giá bao nhiêu?", k: "gia bao nhieu tien phi 199 mat tien thue bao ban quyen goi", a: "Dùng thử miễn phí 14 ngày. Sau đó thuê bao 1 năm giá 199.000đ/năm, tự gia hạn và hủy được bất cứ lúc nào trong cửa hàng ứng dụng. Hết hạn vẫn xem, xuất và sao lưu được sổ cũ." },
@@ -58,7 +60,16 @@
   document.body.appendChild(fab); document.body.appendChild(box);
   var msgs = box.querySelector("#sbh-msgs"), chips = box.querySelector("#sbh-chips"), inp = box.querySelector("#sbh-in");
   function add(t, who) { var d = document.createElement("div"); d.className = "sbh-m " + (who === "u" ? "sbh-u" : "sbh-b"); d.textContent = t; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; }
-  function ask(t) { add(t, "u"); var a = answer(t); setTimeout(function () { add(a || FALLBACK, "b"); }, 250); }
+  function ask(t) {
+    add(t, "u"); hist.push({ role: "user", content: t });
+    var a = answer(t);
+    if (a || !WORKER_URL) { setTimeout(function () { add(a || FALLBACK, "b"); hist.push({ role: "assistant", content: a || FALLBACK }); }, 250); return; }
+    var w = document.createElement("div"); w.className = "sbh-m sbh-b"; w.textContent = "Em đang xem câu hỏi của anh/chị..."; msgs.appendChild(w); msgs.scrollTop = msgs.scrollHeight;
+    fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: hist.slice(-6) }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { w.textContent = j.reply || FALLBACK; hist.push({ role: "assistant", content: w.textContent }); })
+      .catch(function () { w.textContent = FALLBACK; });
+  }
   FAQ.forEach(function (f) { var b = document.createElement("button"); b.type = "button"; b.textContent = f.q; b.onclick = function () { add(f.q, "u"); setTimeout(function () { add(f.a, "b"); }, 200); }; chips.appendChild(b); });
   box.querySelector("form").onsubmit = function (e) { e.preventDefault(); var t = inp.value.trim(); if (t) { inp.value = ""; ask(t); } };
   function open(v) { box.style.display = v ? "flex" : "none"; fab.style.display = v ? "none" : "block"; if (v && !msgs.children.length) add(HELLO, "b"); }
