@@ -1,7 +1,7 @@
 /* Chatbot tra loi tu dong - So ban hang noi. Chay hoan toan trong trinh duyet, khong gui du lieu di dau. */
 (function () {
   var EMAIL = "datecaress@gmail.com";
-  var WORKER_URL = ""; // dan dia chi Cloudflare Worker sau khi trien khai; de trong = chi dung bo cau tra loi san
+  var WORKER_URL = "https://sobanghang-chat.datecaress.workers.dev"; // dan dia chi Cloudflare Worker sau khi trien khai; de trong = chi dung bo cau tra loi san
   var hist = [];
   var FAQ = [
     { q: "App này là gì?", k: "app la gi gioi thieu so ban hang noi lam duoc gi dung de lam gi", a: "Sổ bán hàng nói giúp hộ kinh doanh ghi sổ mua bán bằng giọng nói. Bấm BÁN hoặc MUA, nói một câu như “bán hai ký gạo, bảy mươi nghìn”, app tự tách tên hàng, số lượng, tiền và ghi vào sổ. Có tổng ngày, tháng, tiền lãi, xuất Excel và PDF." },
