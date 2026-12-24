@@ -19,7 +19,7 @@
     { q: "Tải ở đâu?", k: "tai o dau link tai download cai dat app store google play", a: "Anh/chị tìm “Sổ bán hàng nói” trên Google Play (Android) hoặc App Store (iPhone). Link chính thức sẽ được đăng trên trang này khi app lên cửa hàng." },
     { q: "Liên hệ hỗ trợ", k: "lien he ho tro gap nguoi nhan vien loi bao loi gop y email", a: "Anh/chị gửi email tới " + EMAIL + " mô tả lỗi hoặc góp ý, chúng tôi sẽ trả lời sớm nhất có thể." }
   ];
-  var HELLO = "Chào anh/chị! Em là trợ lý trả lời tự động của Sổ bán hàng nói. Anh/chị chọn câu hỏi bên dưới hoặc gõ câu hỏi nhé.";
+  var HELLO = "Chào anh/chị! Em là trợ lý trả lời tự động của Sổ bán hàng nói. Anh/chị chọn câu hỏi bên dưới hoặc gõ câu hỏi nhé. Câu hỏi gõ vào được gửi tới hệ thống trả lời tự động; xin đừng gửi mật khẩu hay số thẻ.";
   var FALLBACK = "Câu này em chưa trả lời chắc được. Anh/chị gửi email tới " + EMAIL + " để được hỗ trợ trực tiếp, hoặc chọn một câu hỏi gợi ý bên dưới.";
 
   function norm(s) {
